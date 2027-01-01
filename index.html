@@ -38,38 +38,42 @@
 
         <div class="cards">
 
-            <div class="card">
+            <div class="card" onclick="showDetails('nel')">
                 <h3>🌾 நெல் சாகுபடி</h3>
                 <p>நெல் சாகுபடி தொழில்நுட்பங்கள் மற்றும் பராமரிப்பு.</p>
             </div>
 
-            <div class="card">
+            <div class="card" onclick="showDetails('groundnut')">
                 <h3>🥜 நிலக்கடலை சாகுபடி</h3>
                 <p>விதை தேர்வு முதல் அறுவடை வரை.</p>
             </div>
 
-            <div class="card">
+            <div class="card" onclick="showDetails('blackgram')">
                 <h3>🌱 உளுந்து சாகுபடி</h3>
                 <p>உளுந்து பயிர் சாகுபடி வழிமுறைகள்.</p>
             </div>
 
-            <div class="card">
+            <div class="card" onclick="showDetails('pest')">
                 <h3>🐛 பூச்சி மற்றும் நோய் மேலாண்மை</h3>
                 <p>பயிர்களைப் பாதுகாக்கும் வழிமுறைகள்.</p>
             </div>
 
-            <div class="card">
+            <div class="card" onclick="showDetails('fertilizer')">
                 <h3>🧪 உர மேலாண்மை</h3>
                 <p>மண் வளம் மற்றும் பயிர் ஊட்டச்சத்து மேலாண்மை.</p>
             </div>
 
-            <div class="card">
+            <div class="card" onclick="showDetails('weather')">
                 <h3>🌦️ வானிலைத் தகவல்</h3>
                 <p>விவசாயத்திற்குத் தேவையான வானிலை விவரங்கள்.</p>
             </div>
 
         </div>
-
+<section id="detailsSection" class="details-section" style="display:none;">
+    <button onclick="closeDetails()">← மீண்டும் செல்ல</button>
+    <h2 id="detailsTitle"></h2>
+    <div id="detailsContent"></div>
+</section>
     </main>
 
     <footer>
@@ -133,6 +137,95 @@ function searchCrop() {
 
 }
 </script>
+<script>
+const cropDetails = {
 
+nel: {
+title: "🌾 நெல் சாகுபடி",
+content: `
+<h3>நிலம் தயாரித்தல்</h3>
+<p>நிலத்தை நன்கு உழுது சமன்படுத்த வேண்டும்.</p>
+<h3>விதைத் தேர்வு</h3>
+<p>பருவத்திற்கு ஏற்ற தரமான சான்று பெற்ற விதைகளைத் தேர்வு செய்ய வேண்டும்.</p>
+<h3>நீர் மேலாண்மை</h3>
+<p>பயிரின் வளர்ச்சி நிலைக்கு ஏற்ப நீர் பாசனம் செய்ய வேண்டும்.</p>
+`
+},
+
+groundnut: {
+title: "🥜 நிலக்கடலை சாகுபடி",
+content: `
+<h3>விதைத் தேர்வு</h3>
+<p>தரமான, முளைப்புத்திறன் அதிகமுள்ள விதைகளைத் தேர்வு செய்ய வேண்டும்.</p>
+<h3>விதை நேர்த்தி</h3>
+<p>பரிந்துரைக்கப்பட்ட உயிரியல் விதை நேர்த்தி முறைகளைப் பின்பற்ற வேண்டும்.</p>
+<h3>உர மேலாண்மை</h3>
+<p>மண் பரிசோதனை அடிப்படையில் உரமிட வேண்டும்.</p>
+`
+},
+
+blackgram: {
+title: "🌱 உளுந்து சாகுபடி",
+content: `
+<h3>விதைத் தேர்வு</h3>
+<p>பருவத்திற்கு ஏற்ற ரகங்களைத் தேர்வு செய்ய வேண்டும்.</p>
+<h3>விதை நேர்த்தி</h3>
+<p>ரைசோபியம் மற்றும் பாஸ்போபாக்டீரியா உயிர் உரங்களைப் பரிந்துரைப்படி பயன்படுத்தலாம்.</p>
+<h3>களை மேலாண்மை</h3>
+<p>ஆரம்ப வளர்ச்சி நிலையில் களைகளைக் கட்டுப்படுத்த வேண்டும்.</p>
+`
+},
+
+pest: {
+title: "🐛 பூச்சி மற்றும் நோய் மேலாண்மை",
+content: `
+<h3>பயிர் கண்காணிப்பு</h3>
+<p>வாரந்தோறும் வயலைக் கண்காணிக்க வேண்டும்.</p>
+<h3>ஒருங்கிணைந்த மேலாண்மை</h3>
+<p>இயந்திர, உயிரியல் மற்றும் தேவையானபோது பரிந்துரைக்கப்பட்ட இரசாயன முறைகளைப் பயன்படுத்த வேண்டும்.</p>
+`
+},
+
+fertilizer: {
+title: "🌿 உர மேலாண்மை",
+content: `
+<h3>மண் பரிசோதனை</h3>
+<p>மண் பரிசோதனை செய்து பயிருக்கு ஏற்ற உரப் பரிந்துரையைப் பெற வேண்டும்.</p>
+<h3>உயிர் உரங்கள்</h3>
+<p>பயிருக்கு ஏற்ற உயிர் உரங்களைப் பயன்படுத்த வேண்டும்.</p>
+<h3>ஒருங்கிணைந்த ஊட்டச்சத்து</h3>
+<p>இயற்கை உரம், உயிர் உரம் மற்றும் இரசாயன உரங்களைப் பரிந்துரைப்படி பயன்படுத்த வேண்டும்.</p>
+`
+},
+
+weather: {
+title: "🌦️ வானிலை தகவல்கள்",
+content: `
+<h3>வானிலை முன்னறிவிப்பு</h3>
+<p>விதைப்பு, பாசனம் மற்றும் அறுவடைப் பணிகளை வானிலை முன்னறிவிப்பின் அடிப்படையில் திட்டமிட வேண்டும்.</p>
+<h3>விவசாயிகளுக்கான அறிவுரை</h3>
+<p>மழை மற்றும் காற்று எச்சரிக்கைகளைக் கவனித்து விவசாயப் பணிகளை மேற்கொள்ள வேண்டும்.</p>
+`
+}
+
+};
+
+function showDetails(type) {
+    const item = cropDetails[type];
+
+    if (!item) return;
+
+    document.getElementById("detailsTitle").innerHTML = item.title;
+    document.getElementById("detailsContent").innerHTML = item.content;
+    document.getElementById("detailsSection").style.display = "block";
+
+    document.getElementById("detailsSection")
+        .scrollIntoView({behavior:"smooth"});
+}
+
+function closeDetails() {
+    document.getElementById("detailsSection").style.display = "none";
+}
+</script>
 </body>
 </html>
