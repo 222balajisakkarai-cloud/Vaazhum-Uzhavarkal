@@ -76,6 +76,63 @@
         <p>© 2027 வாழும் உழவர்கள் - உழவர் தகவல் மையம்</p>
         <p>விவசாயம் நமது உயிர்!</p>
     </footer>
+<script>
+function searchCrop() {
+
+    let input = document.getElementById("searchInput");
+
+    let searchText = input.value.toLowerCase().trim();
+
+    let cards = document.querySelectorAll(".card");
+
+    let found = 0;
+
+    cards.forEach(function(card) {
+
+        let cardText = card.innerText.toLowerCase();
+
+        if (cardText.includes(searchText)) {
+
+            card.style.display = "";
+
+            found++;
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+    let message = document.getElementById("searchMessage");
+
+    if (!message) {
+
+        message = document.createElement("p");
+
+        message.id = "searchMessage";
+
+        document.querySelector(".cards").before(message);
+
+    }
+
+    if (searchText === "") {
+
+        message.innerText = "அனைத்து விவசாயத் தகவல்களும் காட்டப்படுகின்றன.";
+
+    } else if (found === 0) {
+
+        message.innerText = "மன்னிக்கவும்! தகவல் கிடைக்கவில்லை.";
+
+    } else {
+
+        message.innerText = found + " தகவல் கிடைத்துள்ளது.";
+
+    }
+
+}
+</script>
 
 </body>
 </html>
